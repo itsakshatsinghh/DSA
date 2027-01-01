@@ -12,13 +12,11 @@ class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
         if(head == NULL || head->next == nullptr){
-            return  head;
+            return head;
         }
-        ListNode* prev = NULL;
-        ListNode* hn = reverseList(head->next);
-        head->next->next = head;
-        head->next = prev;
-        return hn;
-        
+        ListNode* newHead = reverseList(head->next);
+        head->next->next= head;
+        head->next = NULL;
+        return newHead;
     }
 };
