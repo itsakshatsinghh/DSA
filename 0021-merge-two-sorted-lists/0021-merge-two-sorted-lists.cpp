@@ -10,19 +10,17 @@
  */
 class Solution {
 public:
-    ListNode* mergeTwoLists(ListNode* h1, ListNode* h2) {
-        //base case 
-        if(h1==NULL || h2==NULL){
-            return h1 ==NULL ? h2 :h1 ;
+    ListNode* mergeTwoLists(ListNode* l1, ListNode* l2) {
+        //bc
+        if(l1 == nullptr|| l2 == nullptr){
+            return l1 == NULL ? l2 : l1;
         }
-        if(h1->val<=h2->val){
-            h1->next=mergeTwoLists(h1->next, h2);
-            return h1;
+        if(l1->val <= l2->val){
+            l1->next = mergeTwoLists(l1->next , l2);
+            return l1;
         }else{
-            h2->next=mergeTwoLists(h1,h2->next);
-            return h2;
+            l2->next = mergeTwoLists(l1 , l2->next);
+            return l2;
         }
-        
-
     }
 };
